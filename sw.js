@@ -1,6 +1,6 @@
 /* Service worker — Stage 4.
    Cache bumped to v2 so the new index/style/app ship to devices. */
-const CACHE = 'couples-shell-v2';
+const CACHE = 'couples-shell-v3';
 const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', (e) => {

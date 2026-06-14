@@ -527,6 +527,27 @@ mentionWrap.addEventListener('click', (e) => {
   sendMention(MENTIONS[chip.dataset.i]);
 });
 
+/* Free-text ping — reuses the same sendMention pipeline */
+const noteInput = document.getElementById('note-input');
+const noteSend  = document.getElementById('note-send');
+
+noteInput.addEventListener('input', () => {
+  noteSend.disabled = !noteInput.value.trim();
+});
+noteInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') submitNote();
+});
+noteSend.addEventListener('click', submitNote);
+
+function submitNote() {
+  const text = noteInput.value.trim();
+  if (!text) return;
+  tapFeedback();
+  sendMention({ emoji: '💌', text });
+  noteInput.value = '';
+  noteSend.disabled = true;
+}
+
 function sendMention(m) {
   if (!currentCoupleId) return;
   const id = `m_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;

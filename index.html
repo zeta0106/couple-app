@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Us" />
   <meta name="theme-color" content="#0b0b0f" />
@@ -157,6 +158,12 @@
             <h2 style="margin-bottom:4px">Send a little something 💕</h2>
             <p style="margin-bottom:16px">A quick ping your partner feels right away.</p>
             <div id="mention-buttons" class="chip-row"></div>
+          </div>
+          
+          <div class="fair-add-bar" style="margin-top:14px;">
+            <input id="note-input" class="fair-input" type="text" maxlength="140"
+                  placeholder="Write your own message…" />
+            <button id="note-send" class="fair-add-btn btn btn--primary" disabled>Send</button>
           </div>
 
           <h3 class="mention-feed__title">Recent</h3>
